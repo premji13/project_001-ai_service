@@ -39,7 +39,7 @@ def get_qa_engine():
     return _qa_engine
 
 
-@router.post("/upload", response_model=DocumentUploadResponse)
+@router.post("/upload/v1", response_model=DocumentUploadResponse)
 async def upload_document(
     file: UploadFile = File(...),
     user_email: str = Depends(get_current_user_email),
@@ -100,7 +100,7 @@ async def upload_document(
             os.unlink(tmp_path)
 
 
-@router.get("/documents", response_model=list[DocumentResponse])
+@router.get("/documents/v1", response_model=list[DocumentResponse])
 async def list_documents(
     user_email: str = Depends(get_current_user_email),
     db: Session = Depends(get_db),
@@ -110,7 +110,7 @@ async def list_documents(
     return documents
 
 
-@router.post("/ask/{document_id}", response_model=AnswerResponse)
+@router.post("/ask/v1/{document_id}", response_model=AnswerResponse)
 async def ask_question(
     document_id: int = Path(..., gt=0),
     request: QuestionRequest = Body(...),
@@ -138,7 +138,7 @@ async def ask_question(
         raise HTTPException(status_code=500, detail=f"Error answering question: {str(e)}")
 
 
-@router.delete("/documents/{document_id}")
+@router.delete("/documents/v1/{document_id}")
 async def delete_document(
     document_id: int = Path(..., gt=0),
     user_email: str = Depends(get_current_user_email),
