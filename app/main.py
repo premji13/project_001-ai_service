@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from app.auth import validate_auth_configuration
 from app.database import init_db
-from app.routers import chatbot_router
+from app.routers import chatbot_router, voice_router
 
 app = FastAPI(
     title="Chatbot API",
@@ -18,3 +18,4 @@ async def health():
     return {'message':'Welcome !'}
 
 app.include_router(chatbot_router)
+app.include_router(voice_router)

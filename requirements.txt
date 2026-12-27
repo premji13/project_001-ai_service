@@ -10,6 +10,6 @@ langchain-text-splitters>=0.2.0
 langchain-core>=0.3.0
 langchain-groq>=0.2.0
 pinecone>=5.0.0
-openai>=1.0.0
+openai[realtime]>=3.60.0
 pypdf>=4.0.0
 python-docx>=1.0.0

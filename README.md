@@ -11,6 +11,15 @@ Interactive API documentation is available at `/docs`.
 
 All `/chatbot/*` routes require an `Authorization: Bearer <token>` header. The health endpoint (`GET /`) is public. Tokens must use HS256, include an `exp` expiry, and contain the user's email address in the `sub` claim. The identity service provisions users and issues tokens; this service does not provide registration or login endpoints.
 
+## Voice API
+
+The authenticated voice endpoints are:
+
+- `POST /voice/transcriptions/v1` — upload an audio file as multipart form field `file` to receive `{"text": "..."}`. Supported formats: FLAC, MP3, MP4, MPEG, MPGA, M4A, OGG, WAV, and WebM; maximum file size is 25 MB.
+- `POST /voice/speech/v1` — send JSON such as `{"text": "Hello there", "voice": "marin"}` to receive a WAV audio file. The default voice is `marin`; available voices are `alloy`, `ash`, `ballad`, `coral`, `echo`, `fable`, `marin`, `cedar`, `nova`, `onyx`, `sage`, `shimmer`, and `verse`. Responses are marked with `X-AI-Generated: true`; disclose to end users that generated speech is AI-generated.
+
+Voice uses `OPENAI_TRANSCRIPTION_MODEL` (default `gpt-transcribe`) and `OPENAI_TTS_MODEL` (default `gpt-realtime-2.1-mini`), independently of the Groq chat model. Both endpoints require `OPENAI_API_KEY` and OpenAI API billing; a ChatGPT Go subscription does not include API usage.
+
 Set `SECRET_KEY` in the deployment environment to the same secret used by the identity service. It must be at least 32 bytes long. Do not commit the secret to source control. The token issuer controls token lifetime; this service validates the `exp` claim.
 
 Document operations are scoped to the authenticated email address. New documents store that email as their owner. Existing documents owned by numeric user IDs are not automatically associated with email addresses and remain inaccessible until assigned to an email.

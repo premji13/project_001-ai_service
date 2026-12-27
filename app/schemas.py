@@ -1,3 +1,4 @@
+from typing import Literal
 from pydantic import BaseModel, Field
 from datetime import datetime
 
@@ -24,3 +25,26 @@ class QuestionRequest(BaseModel):
 class AnswerResponse(BaseModel):
     answer: str
     sources: list[dict]
+
+
+class TranscriptionResponse(BaseModel):
+    text: str
+
+
+class SpeechRequest(BaseModel):
+    text: str = Field(..., min_length=1, max_length=4096)
+    voice: Literal[
+        "alloy",
+        "ash",
+        "ballad",
+        "coral",
+        "echo",
+        "fable",
+        "marin",
+        "cedar",
+        "nova",
+        "onyx",
+        "sage",
+        "shimmer",
+        "verse",
+    ] = "marin"
